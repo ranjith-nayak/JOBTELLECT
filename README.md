@@ -170,4 +170,4 @@ Detailed project documentation is available in the **Docs** folder, including:
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the Apache2.0 License.
