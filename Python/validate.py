@@ -1,7 +1,9 @@
 import pandas as pd
 
+from config import DATA_DIR
+
 df = pd.read_csv(
-    r"C:\Users\user\Desktop\Jobtellect\Data\postings.csv",
+    DATA_DIR / "postings.csv",
     low_memory=False
 )
 

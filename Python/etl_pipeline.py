@@ -1,19 +1,20 @@
 import subprocess
 import sys
+from pathlib import Path
 
-print("===================================")
+HERE = Path(__file__).resolve().parent
+
+STEPS = [
+    ("Validating data", "validate.py"),
+    ("Loading jobs", "load_jobs.py"),
+    ("Loading job skills", "load_job_skills.py"),
+]
+
 print("JOBTELLECT ETL PIPELINE STARTED")
-print("===================================")
 
-print("\nStep 1: Validating Data...")
-subprocess.run([sys.executable, "validate_data.py"])
+for number, (label, script) in enumerate(STEPS, start=1):
+    print(f"\nStep {number}: {label}...")
+    # check=True stops the pipeline as soon as a step fails.
+    subprocess.run([sys.executable, str(HERE / script)], check=True)
 
-print("\nStep 2: Loading Jobs...")
-subprocess.run([sys.executable, "load_jobs.py"])
-
-print("\nStep 3: Loading Job Skills...")
-subprocess.run([sys.executable, "load_job_skills.py"])
-
-print("\n===================================")
-print("ETL PIPELINE COMPLETED SUCCESSFULLY")
-print("===================================")
+print("\nETL PIPELINE COMPLETED SUCCESSFULLY")

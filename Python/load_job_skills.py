@@ -1,8 +1,8 @@
 import pandas as pd
-from config import engine
+from config import DATA_DIR, engine
 
 df = pd.read_csv(
-    r"C:\Users\user\Desktop\Jobtellect\Data\job_skills.csv"
+    DATA_DIR / "jobs" / "job_skills.csv"
 )
 
 print("Loading job skills into MySQL...")
